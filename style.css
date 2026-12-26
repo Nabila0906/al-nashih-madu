@@ -1635,3 +1635,64 @@ textarea:focus-visible {
         font-size: 13px;
     }
 }
+/* FIX FINAL PRODUK UNGGULAN MOBILE */
+@media (max-width: 550px) {
+
+  .featured {
+    padding: 60px 6%;
+    overflow: visible;
+  }
+
+  .featured-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    width: 100%;
+  }
+
+  .featured-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 16px;
+  }
+
+  .featured-card img {
+    display: block;
+    width: 100%;
+    height: 250px;
+    min-height: 0;
+    object-fit: contain;
+    object-position: center;
+    background: #25271e;
+  }
+
+  .featured-info {
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .featured-info h3 {
+    font-size: 22px;
+    line-height: 1.4;
+  }
+}
+/* FIX FOTO PRODUK UNGGULAN HP */
+@media screen and (max-width: 550px) {
+
+  .featured-card img {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+    object-position: center !important;
+  }
+
+}
