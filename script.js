@@ -197,40 +197,46 @@ function updateTotal() {
 }
 
 function openCheckout(productName = "") {
-  if (!modal || !productSelect) return;
+    if (!modal || !productSelect) return;
 
-  productSelect.innerHTML = products.map(p => `
-    <option value="${p.name}">
-      ${p.name}
-    </option>
-  `).join("");
+    productSelect.innerHTML = products.map(p => `
+        <option value="${p.name}">
+            ${p.name}
+        </option>
+    `).join("");
 
-  if (products.some(p => p.name === productName)) {
-    productSelect.value = productName;
-  }
+    if (products.some(p => p.name === productName)) {
+        productSelect.value = productName;
+    }
 
-  if (quantityInput) {
-    quantityInput.value = 1;
-  }
+    if (quantityInput) {
+        quantityInput.value = 1;
+    }
 
-  updateSizes();
+    updateSizes();
 
-  modal.classList.add("open");
-  modal.setAttribute("aria-hidden", "false");
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
 
-  document.body.classList.add("modal-open");
+    document.body.classList.add("modal-open");
 
-  document.getElementById("nama")?.focus();
+    const modalBox = modal.querySelector(".modal-box");
 
-  const modalBox = modal.querySelector(".modal-box");
+    if (modalBox) {
+        // Izinkan scroll di dalam modal,
+        // jangan diteruskan ke Lenis
+        modalBox.setAttribute("data-lenis-prevent", "");
 
-  if (modalBox) {
-    modalBox.scrollTop = 0;
-  }
+        modalBox.scrollTop = 0;
+    }
 
-  if (lenis) {
-    lenis.stop();
-  }
+    if (lenis) {
+        lenis.stop();
+    }
+
+    document.getElementById("nama")?.focus({
+        preventScroll: true
+    });
 }
 
 function hideCheckout() {
