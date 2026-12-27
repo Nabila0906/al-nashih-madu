@@ -461,3 +461,44 @@ if (footerYear) {
   footerYear.textContent =
     `© ${new Date().getFullYear()} Al-Nashih Madu. Semua hak dilindungi.`;
 }
+// ==============================
+// NAVIGASI ARTIKEL MOBILE
+// ==============================
+
+const articleGrid = document.querySelector(".article-grid");
+const articlePrev = document.getElementById("articlePrev");
+const articleNext = document.getElementById("articleNext");
+
+if (articleGrid && articlePrev && articleNext) {
+
+  const cards = articleGrid.querySelectorAll(".article-card");
+
+  let currentIndex = 0;
+
+  function showArticle(index) {
+
+    currentIndex = Math.max(
+      0,
+      Math.min(index, cards.length - 1)
+    );
+
+    const card = cards[currentIndex];
+
+    if (!card) return;
+
+    articleGrid.scrollTo({
+      left: card.offsetLeft - cards[0].offsetLeft,
+      behavior: "smooth"
+    });
+
+  }
+
+  articleNext.addEventListener("click", () => {
+    showArticle(currentIndex + 1);
+  });
+
+  articlePrev.addEventListener("click", () => {
+    showArticle(currentIndex - 1);
+  });
+
+}
